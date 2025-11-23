@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Electronic City Race 2025 - My Photo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #151b3c, #050714);
+      color: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(10, 10, 20, 0.9);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 180deg,
+        #ff4d4d,
+        #ffb347,
+        #45f39a,
+        #4dc2ff,
+        #ff4dff,
+        #ff4d4d
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-inner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #050714;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .title-block h1 {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .title-block span {
+      font-size: 12px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      letter-spacing: 0.16em;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.85;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-section h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .text-section p {
+      font-size: 14px;
+      line-height: 1.6;
+      opacity: 0.85;
+      margin-bottom: 20px;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.05),
+        rgba(255, 255, 255, 0.02)
+      );
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      opacity: 0.9;
+    }
+
+    .upload-area {
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      padding: 18px;
+      text-align: center;
+      background: radial-gradient(
+          circle at top left,
+          rgba(77, 194, 255, 0.12),
+          transparent 60%
+        ),
+        radial-gradient(
+          circle at bottom right,
+          rgba(255, 77, 132, 0.16),
+          transparent 60%
+        ),
+        rgba(10, 10, 30, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-title {
+      font-size: 14px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .upload-sub {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-bottom: 14px;
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ff4d7a, #ffb347);
+      color: #050714;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .upload-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      filter: brightness(1.05);
+    }
+
+    .upload-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+      filter: brightness(0.96);
+    }
+
+    .upload-btn span.icon {
+      font-size: 16px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .photo-frame {
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.7);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      font-size: 12px;
+      opacity: 0.55;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+
+    .photo-info {
+      font-size: 11px;
+      opacity: 0.65;
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .stat-card {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: radial-gradient(
+        circle at top left,
+        rgba(77, 194, 255, 0.25),
+        rgba(5, 7, 20, 0.95)
+      );
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 10px;
+      opacity: 0.6;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+    }
+
+    .footer span {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand">
+        <div class="logo">
+          <div class="logo-inner">E25</div>
+        </div>
+        <div class="title-block">
+          <span>official race board</span>
+          <h1>Electronic City Race 2025</h1>
+        </div>
+      </div>
+      <div class="tag">Electronic City • My Race Photo</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+      <!-- LEFT: TEXT -->
+      <div class="text-section">
+        <h2>Electronic City Race – Your Moment</h2>
+        <p>
+          This page is dedicated to your Electronic City Race 2025 memory.
+          Upload your favorite race photo and keep this as your personal
+          highlight board for the big day.
+        </p>
+
+        <div class="highlights">
+          <div class="chip">Electronic City Race</div>
+          <div class="chip">2025</div>
+          <div class="chip">Personal Gallery</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-label">Event</div>
+            <div class="stat-value">Electronic City Race</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Year</div>
+            <div class="stat-value">2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: UPLOAD / PHOTO -->
+      <div class="upload-area">
+        <div class="upload-title">Upload Your Race Photo</div>
+        <div class="upload-sub">
+          Choose an image from your device. It stays private on your browser.
+        </div>
+
+        <button class="upload-btn" id="uploadButton">
+          <span class="icon">📸</span>
+          <span>Choose Picture</span>
+        </button>
+        <input type="file" id="fileInput" accept="image/*" />
+
+        <div class="photo-frame" id="photoFrame">
+          <div class="photo-placeholder">
+            No photo yet.<br />
+            Click <strong>“Choose Picture”</strong> to post your
+            Electronic City Race image here.
+          </div>
+        </div>
+        <div class="photo-info" id="photoInfo">
+          Supported formats: JPG, PNG, GIF • Recommended: clear, bright race photo
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <span>Electronic City Race 2025 • Personal Photo Page</span>
+      <span>Built by You</span>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const uploadButton = document.getElementById("uploadButton");
+    const photoFrame = document.getElementById("photoFrame");
+    const photoInfo = document.getElementById("photoInfo");
+
+    uploadButton.addEventListener("click", () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        photoFrame.innerHTML = "";
+
+        const badge = document.createElement("div");
+        badge.className = "photo-badge";
+        badge.textContent = "Electronic City Race 2025";
+
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.alt = "My Electronic City Race 2025 Photo";
+
+        photoFrame.appendChild(img);
+        photoFrame.appendChild(badge);
+
+        photoInfo.textContent = `Photo loaded: ${file.name} • ${(file.size / 1024).toFixed(
+          1
+        )} KB`;
+      };
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
